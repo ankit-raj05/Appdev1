@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<div class="card auth">
+    <h2>Register</h2>
+    <form method="POST">
+        <div class="input-field">
+            <label for="name">Full Name:</label>
+            <input type="text" name="name" id="name" required>
+        </div>
+        <div class="input-field">
+            <label for="email">Email:</label>
+            <input type="email" name="email" id="email" required>
+        </div>
+        <div class="input-field">
+            <label for="password">Password:</label>
+            <input type="password" name="password" id="password" required>
+        </div>
+        <div class="input-field">
+            <label for="role">Register as:</label>
+            <select name="role" id="role">
+                <option value="user">User (Trekker)</option>
+                <option value="staff">Trek Staff</option>
+            </select>
+        </div>
+        <button type="submit" class="center">Register</button>
+    </form>
+    <p style="text-align:center">Already have an account? <a href="/login">Login</a></p>
+</div>
+{% endblock %}

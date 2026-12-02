@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Bookings{% endblock %}
+{% block content %}
+<h1>My Bookings</h1>
+
+<div class="box">
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>Trek</th><th>Seats</th><th>Status</th><th>Booked On</th><th>Action</th></tr>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.title }}</td>
+                <td>{{ b.seats }}</td>
+                <td>{{ b.status }}</td>
+                <td>{{ b.booked_on }}</td>
+                <td>
+                    {% if b.status != 'Cancelled' %}
+                    <form method="POST" action="/user/cancel/{{ b.id }}">
+                        <button class="red">Cancel</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">No bookings yet</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

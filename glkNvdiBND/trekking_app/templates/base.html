@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Trekking Management{% endblock %}</title>
+
+<style>
+    body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: #f4f6f8;
+        margin: 0;
+    }
+
+    .layout { display: flex; min-height: 100vh; }
+
+    .sidebar {
+        width: 220px;
+        background: #333;
+        color: white;
+        padding: 20px;
+    }
+
+    .sidebar h2 { margin-top: 0; margin-bottom: 25px; }
+
+    .sidebar a {
+        display: block;
+        color: white;
+        text-decoration: none;
+        padding: 10px 15px;
+        margin-bottom: 5px;
+        border-radius: 20px;
+    }
+
+    .sidebar a:hover { background: rgb(67, 87, 221); }
+
+    .content { flex: 1; min-width: 0; padding: 25px; }
+
+    .plain { padding: 40px 15px; }
+
+    .msg {
+        background: #fff3cd;
+        padding: 10px 15px;
+        border-radius: 20px;
+        margin-bottom: 20px;
+    }
+
+    .cards { display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 25px; }
+
+    .card, .box {
+        background: white;
+        padding: 20px;
+        border-radius: 20px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    }
+
+    .cards .card { flex: 1; min-width: 180px; }
+    .card h1 { margin: 0; }
+    .card p { margin: 5px 0 0; color: gray; }
+    .box { margin-bottom: 25px; }
+    .box h2 { margin-top: 0; }
+
+    .auth { max-width: 380px; margin: 0 auto; }
+    .auth h2 { text-align: center; margin-top: 0; }
+
+    .form-grid { display: flex; flex-wrap: wrap; gap: 15px; }
+    .input-field { flex: 1; min-width: 180px; margin-bottom: 15px; }
+    .input-field label { display: block; margin-bottom: 5px; }
+
+    .input-field input, .input-field select {
+        width: 100%;
+        box-sizing: border-box;
+        border: 2px solid black;
+        padding: 8px 12px;
+        border-radius: 30px;
+        background: white;
+        font-size: 14px;
+    }
+
+    button {
+        background: rgb(67, 87, 221);
+        color: white;
+        padding: 8px 20px;
+        border: none;
+        border-radius: 30px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .red { background: #d9534f; }
+    .center { display: block; margin: 10px auto 0; }
+
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #ddd; white-space: nowrap; }
+    th { background: #333; color: white; }
+    td form { display: inline; }
+    td input[type=number] { width: 60px; padding: 5px; border-radius: 20px; border: 1px solid black; }
+
+    @media (max-width: 700px) {
+        .layout { flex-direction: column; }
+        .sidebar { width: auto; }
+    }
+</style>
+</head>
+
+<body>
+{% if session.role %}
+<div class="layout">
+    <div class="sidebar">
+        <h2>Trek App</h2>
+        {% if session.role == 'admin' %}
+        <a href="/admin">Dashboard</a>
+        <a href="/admin/treks">Manage Treks</a>
+        <a href="/admin/users">Manage Users</a>
+        <a href="/admin/staff">Manage Staff</a>
+        <a href="/admin/bookings">Bookings</a>
+        {% elif session.role == 'staff' %}
+        <a href="/staff">Staff Home</a>
+        {% else %}
+        <a href="/user">All Treks</a>
+        <a href="/user/bookings">My Bookings</a>
+        {% endif %}
+        <a href="/logout">Logout ({{ session.name }})</a>
+    </div>
+    <div class="content">
+{% else %}
+<div class="plain">
+{% endif %}
+
+{% for m in get_flashed_messages() %}
+<div class="msg">{{ m }}</div>
+{% endfor %}
+
+{% block content %}{% endblock %}
+
+{% if session.role %}
+    </div>
+</div>
+{% else %}
+</div>
+{% endif %}
+</body>
+</html>

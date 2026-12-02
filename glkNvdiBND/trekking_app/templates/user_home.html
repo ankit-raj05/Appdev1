@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}All Treks{% endblock %}
+{% block content %}
+<h1>All Treks</h1>
+
+<div class="box">
+    <div class="table-wrap">
+        <table>
+            <tr>
+                <th>Title</th><th>Location</th><th>Difficulty</th><th>Days</th>
+                <th>Price</th><th>Seats Left</th><th>Book</th>
+            </tr>
+            {% for t in treks %}
+            <tr>
+                <td>{{ t.title }}</td>
+                <td>{{ t.location }}</td>
+                <td>{{ t.difficulty }}</td>
+                <td>{{ t.duration_days }}</td>
+                <td>{{ t.price }}</td>
+                <td>{{ t.seats_left }}</td>
+                <td>
+                    {% if t.seats_left > 0 %}
+                    <form method="POST" action="/user/book/{{ t.id }}">
+                        <input type="number" name="seats" min="1" max="{{ t.seats_left }}" value="1">
+                        <button>Book</button>
+                    </form>
+                    {% else %}
+                    Full
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="7">No treks yet</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}

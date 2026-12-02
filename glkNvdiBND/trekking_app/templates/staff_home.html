@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Staff Home{% endblock %}
+{% block content %}
+<h1>Staff Home</h1>
+
+<div class="box">
+    <h2>Treks</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th>Title</th><th>Location</th><th>Difficulty</th><th>Days</th><th>Seats Left</th></tr>
+            {% for t in treks %}
+            <tr>
+                <td>{{ t.title }}</td>
+                <td>{{ t.location }}</td>
+                <td>{{ t.difficulty }}</td>
+                <td>{{ t.duration_days }}</td>
+                <td>{{ t.seats_left }}</td>
+            </tr>
+            {% else %}
+            <tr><td colspan="5">No treks yet</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+
+<div class="box">
+    <h2>Bookings</h2>
+    <div class="table-wrap">
+        <table>
+            <tr><th>ID</th><th>User</th><th>Trek</th><th>Seats</th><th>Status</th><th>Action</th></tr>
+            {% for b in bookings %}
+            <tr>
+                <td>{{ b.id }}</td>
+                <td>{{ b.user_name }}</td>
+                <td>{{ b.title }}</td>
+                <td>{{ b.seats }}</td>
+                <td>{{ b.status }}</td>
+                <td>
+                    {% if b.status == 'Pending' %}
+                    <form method="POST" action="/staff/confirm/{{ b.id }}">
+                        <button>Confirm</button>
+                    </form>
+                    {% endif %}
+                </td>
+            </tr>
+            {% else %}
+            <tr><td colspan="6">No bookings yet</td></tr>
+            {% endfor %}
+        </table>
+    </div>
+</div>
+{% endblock %}
